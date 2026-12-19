@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* ───────────── BLOOM design tokens ───────────── */
+:root {
+  /* brand */
+  --c-burgundy: #792b43;
+  --c-blush: #eca8ba;
+  --c-ivory: #fff8f1;
+  --c-green: #52634b;
+  --c-gold: #c5a46d;
+  --c-ink: #1d0f13;
+
+  /* live collection palette (set by JS on transitions) */
+  --c-deep: #590d22;
+  --c-main: #a4133c;
+  --c-light: #ffb3c1;
+
+  /* spacing scale */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 1rem; --s-4: 1.5rem;
+  --s-5: 2.5rem; --s-6: 4rem; --s-7: 6rem; --s-8: 10rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+
+  /* layout */
+  --w-text: 38rem;
+  --w-content: 80rem;
+  --w-wide: 110rem;
+
+  /* borders */
+  --hairline: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  --hairline-strong: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+
+  /* motion */
+  --d-fast: 0.35s; --d-base: 0.7s; --d-slow: 1.2s; --d-cine: 1.8s;
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --e-soft: cubic-bezier(0.33, 0, 0.2, 1);
+
+  /* z layers */
+  --z-bg: 0; --z-petals-back: 10; --z-type: 20; --z-subject: 30;
+  --z-petals-front: 40; --z-ui: 50; --z-nav: 60; --z-storm: 80; --z-intro: 100;
+}
+
+@theme inline {
+  --color-burgundy: var(--c-burgundy);
+  --color-blush: var(--c-blush);
+  --color-ivory: var(--c-ivory);
+  --color-botanical: var(--c-green);
+  --color-gold: var(--c-gold);
+  --color-ink: var(--c-ink);
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
+  --breakpoint-xs: 26rem;
+  --breakpoint-3xl: 110rem;
+  --ease-out-expo: var(--e-out);
+}
+
+html { background: var(--c-ink); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  overflow-x: clip;
+  background: var(--c-ivory);
+  color: var(--c-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection { background: var(--c-burgundy); color: var(--c-ivory); }
+
+:focus-visible {
+  outline: 1px solid var(--c-gold);
+  outline-offset: 4px;
+}
+
+/* typography primitives */
+.display {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 300;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+.display-italic { font-family: var(--font-cormorant), Georgia, serif; font-style: italic; font-weight: 300; }
+.eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.hairline-b { border-bottom: var(--hairline); }
+.hairline-t { border-top: var(--hairline); }
+
+/* film grain overlay */
+.grain::after {
+  content: "";
+  position: absolute; inset: -50%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+.petal { position: absolute; top: 0; left: 0; will-change: transform; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* Phase 5 — gentle petal drift for the language of flowers */
+@keyframes emo-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(8deg); }
+}
+.emo-drift > svg { animation: emo-drift 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .emo-drift > svg { animation: none; }
+}
